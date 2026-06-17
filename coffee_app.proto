@@ -1,3 +1,7 @@
+// coffee_app.proto - CoffeeApp gRPC service definition
+// Protocol version: v1
+// Managed by: devekkx/grpc-coffee-app
+
 syntax = "proto3";
 package coffeeapp;
 
