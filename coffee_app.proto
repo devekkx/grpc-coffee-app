@@ -53,3 +53,14 @@ message CancelOrderResponse {
   bool success = 1;
   string message = 2;
 }
+
+message ListOrdersRequest {
+  string customer_name = 1;
+  int32 page_size = 2;
+  string page_token = 3;
+}
+
+message ListOrdersResponse {
+  repeated Receipt orders = 1;
+  string next_page_token = 2;
+}
