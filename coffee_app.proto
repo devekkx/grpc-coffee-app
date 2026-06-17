@@ -2,3 +2,6 @@ syntax = "proto3";
 package coffeeapp;
 
 option go_package = "github.com/devekkx/grpc-coffee-app/coffeeapp_protos";
+
+service CoffeeApp {
+}
