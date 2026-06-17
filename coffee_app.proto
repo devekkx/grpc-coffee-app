@@ -7,6 +7,8 @@ service CoffeeApp {
   rpc GetMenu (MenuRequest) returns (stream Menu) {}
   rpc PlaceOrder (Order) returns (Receipt) {}
   rpc GetOrderStatus(Receipt) returns (OrderStatus) {}
+  rpc CancelOrder(CancelOrderRequest) returns (CancelOrderResponse) {}
+  rpc ListOrders(ListOrdersRequest) returns (ListOrdersResponse) {}
 }
 
 message MenuRequest {
