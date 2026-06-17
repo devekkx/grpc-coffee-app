@@ -72,3 +72,12 @@ message ListOrdersResponse {
   repeated Receipt orders = 1;
   string next_page_token = 2;
 }
+
+enum OrderStatusEnum {
+  UNKNOWN = 0;
+  RECEIVED = 1;
+  PREPARING = 2;
+  READY = 3;
+  DELIVERED = 4;
+  CANCELLED = 5;
+}
