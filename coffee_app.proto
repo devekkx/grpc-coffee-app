@@ -43,6 +43,8 @@ message Order {
 message Receipt {
   string id = 1;
   double total = 2;
+  int64 created_at = 3;
+  int64 estimated_ready_at = 4;
 }
 
 message OrderStatus {
