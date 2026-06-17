@@ -5,4 +5,6 @@ option go_package = "github.com/devekkx/grpc-coffee-app/coffeeapp_protos";
 
 service CoffeeApp {
   rpc GetMenu (MenuRequest) returns (stream Menu) {}
+  rpc PlaceOrder (Order) returns (Receipt) {}
+  rpc GetOrderStatus(Receipt) returns (OrderStatus) {}
 }
