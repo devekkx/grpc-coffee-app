@@ -24,6 +24,7 @@ message Item {
   string category = 4;
   string description = 5;
   bool available = 6;
+  string image_url = 7;
 }
 
 message Menu {
