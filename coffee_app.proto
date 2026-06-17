@@ -36,6 +36,8 @@ message OrderItem {
 message Order {
   repeated OrderItem items = 1;
   string customer_name = 2;
+  string notes = 3;
+  string delivery_type = 4;
 }
 
 message Receipt {
