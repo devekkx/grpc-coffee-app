@@ -8,3 +8,7 @@ service CoffeeApp {
   rpc PlaceOrder (Order) returns (Receipt) {}
   rpc GetOrderStatus(Receipt) returns (OrderStatus) {}
 }
+
+message MenuRequest {
+  string category = 1;
+}
