@@ -38,3 +38,9 @@ message Receipt {
   string id = 1;
   double total = 2;
 }
+
+message OrderStatus {
+  string order_id = 1;
+  string status = 2;
+  string message = 3;
+}
