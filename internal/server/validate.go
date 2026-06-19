@@ -4,12 +4,14 @@ import (
 	"errors"
 
 	pb "github.com/devekkx/grpc-coffee-app/coffeeapp_protos"
+	"github.com/devekkx/grpc-coffee-app/internal/middleware"
 )
 
 func validateOrder(order *pb.Order) error {
 	if order == nil {
 		return errors.New("order must not be nil")
 	}
+	order.CustomerName = middleware.SanitizeCustomerName(order.CustomerName)
 	if order.CustomerName == "" {
 		return errors.New("customer name is required")
 	}
