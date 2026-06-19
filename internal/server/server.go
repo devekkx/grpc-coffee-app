@@ -7,9 +7,10 @@ import (
 
 type CoffeeServer struct {
 	coffeeapp_protos.UnimplementedCoffeeAppServer
-	store store.OrderStore
+	store     store.OrderStore
+	menuStore store.MenuStore
 }
 
-func NewCoffeeServer(s store.OrderStore) *CoffeeServer {
-	return &CoffeeServer{store: s}
+func NewCoffeeServer(s store.OrderStore, m store.MenuStore) *CoffeeServer {
+	return &CoffeeServer{store: s, menuStore: m}
 }
