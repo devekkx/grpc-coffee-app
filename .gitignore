@@ -35,8 +35,8 @@ go.work.sum
 coffeeapp_protos/*.pb.go
 
 # Build output
-server
-client
+/server
+/client
 
 # Environment
 .env
