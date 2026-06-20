@@ -7,9 +7,5 @@ import (
 )
 
 func (s *CoffeeServer) GetOrderStatus(ctx context.Context, receipt *pb.Receipt) (*pb.OrderStatus, error) {
-	return &pb.OrderStatus{
-		OrderId: receipt.Id,
-		Status:  "PREPARING",
-		Message: "Your order is being prepared",
-	}, nil
+	return s.store.GetStatus(receipt.Id)
 }
