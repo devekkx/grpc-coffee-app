@@ -39,3 +39,19 @@ func getMenu(client pb.CoffeeAppClient, ctx context.Context) {
 		}
 	}
 }
+
+func placeOrder(client pb.CoffeeAppClient, ctx context.Context) *pb.Receipt {
+	order := &pb.Order{
+		CustomerName: "John",
+		Items: []*pb.OrderItem{
+			{ItemId: "1", Quantity: 2},
+			{ItemId: "3", Quantity: 1},
+		},
+	}
+	receipt, err := client.PlaceOrder(ctx, order)
+	if err != nil {
+		log.Fatalf("PlaceOrder failed: %v", err)
+	}
+	log.Printf("Order placed: %s (total: $%.2f)", receipt.Id, receipt.Total)
+	return receipt
+}
