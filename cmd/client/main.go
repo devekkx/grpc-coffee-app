@@ -23,3 +23,19 @@ func main() {
 	_ = client
 	_ = ctx
 }
+
+func getMenu(client pb.CoffeeAppClient, ctx context.Context) {
+	stream, err := client.GetMenu(ctx, &pb.MenuRequest{Category: "coffee"})
+	if err != nil {
+		log.Fatalf("GetMenu failed: %v", err)
+	}
+	for {
+		menu, err := stream.Recv()
+		if err != nil {
+			break
+		}
+		for _, item := range menu.Items {
+			log.Printf("  %s - $%.2f", item.Name, item.Price)
+		}
+	}
+}
