@@ -55,3 +55,11 @@ func placeOrder(client pb.CoffeeAppClient, ctx context.Context) *pb.Receipt {
 	log.Printf("Order placed: %s (total: $%.2f)", receipt.Id, receipt.Total)
 	return receipt
 }
+
+func checkOrderStatus(client pb.CoffeeAppClient, ctx context.Context, receipt *pb.Receipt) {
+	status, err := client.GetOrderStatus(ctx, receipt)
+	if err != nil {
+		log.Fatalf("GetOrderStatus failed: %v", err)
+	}
+	log.Printf("Order %s status: %s - %s", status.OrderId, status.Status, status.Message)
+}
