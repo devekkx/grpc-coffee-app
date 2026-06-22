@@ -20,3 +20,16 @@ func TestMemoryStore_Save(t *testing.T) {
 		t.Error("expected positive total")
 	}
 }
+
+func TestMemoryStore_GetStatus_Found(t *testing.T) {
+	s := NewMemoryStore()
+	order := &pb.Order{CustomerName: "Bob", Items: []*pb.OrderItem{{ItemId: "2", Quantity: 2}}}
+	receipt, _ := s.Save(order)
+	status, err := s.GetStatus(receipt.Id)
+	if err != nil {
+		t.Fatalf("unexpected error: %v", err)
+	}
+	if status.OrderId != receipt.Id {
+		t.Errorf("expected order ID %s, got %s", receipt.Id, status.OrderId)
+	}
+}
