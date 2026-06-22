@@ -33,3 +33,11 @@ func TestMemoryStore_GetStatus_Found(t *testing.T) {
 		t.Errorf("expected order ID %s, got %s", receipt.Id, status.OrderId)
 	}
 }
+
+func TestMemoryStore_GetStatus_NotFound(t *testing.T) {
+	s := NewMemoryStore()
+	_, err := s.GetStatus("ORD-9999")
+	if err == nil {
+		t.Error("expected error for unknown order ID")
+	}
+}
