@@ -3,27 +3,21 @@ package pagination
 import "testing"
 
 func TestEncodeDecodeRoundtrip(t *testing.T) {
-	token := Encode(42)
-	decoded, err := Decode(token)
-	if err != nil {
-		t.Fatalf("unexpected decode error: %v", err)
-	}
-	if decoded.Offset != 42 {
-		t.Errorf("expected offset 42, got %d", decoded.Offset)
+	for _, offset := range []int{0, 1, 10, 100, 9999} {
+		token := Encode(offset)
+		decoded, err := Decode(token)
+		if err != nil { t.Fatalf("decode error at offset %d: %v", offset, err) }
+		if decoded.Offset != offset { t.Errorf("expected %d, got %d", offset, decoded.Offset) }
 	}
 }
 
-func TestDecode_InvalidToken(t *testing.T) {
+func TestDecode_InvalidBase64(t *testing.T) {
 	_, err := Decode("not-base64!!")
-	if err == nil {
-		t.Error("expected error for invalid token")
-	}
+	if err == nil { t.Error("expected error for invalid base64") }
 }
 
-func TestEncode_ZeroOffset(t *testing.T) {
-	token := Encode(0)
-	decoded, _ := Decode(token)
-	if decoded.Offset != 0 {
-		t.Errorf("expected offset 0, got %d", decoded.Offset)
-	}
+func TestDecode_MalformedToken(t *testing.T) {
+	import_b64 := "aW52YWxpZA==" // "invalid" in base64
+	_, err := Decode(import_b64)
+	if err == nil { t.Error("expected error for malformed token format") }
 }
