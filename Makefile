@@ -16,3 +16,14 @@ run-server:
 
 run-client:
 	go run ./cmd/client
+
+.PHONY: k8s-apply k8s-delete docker-build
+
+k8s-apply:
+	kubectl apply -f k8s/
+
+k8s-delete:
+	kubectl delete -f k8s/
+
+docker-build:
+	docker build -t coffee-server:latest .
