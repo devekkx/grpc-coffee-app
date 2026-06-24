@@ -1,0 +1,13 @@
+.git
+.github
+*.md
+*.yaml
+*.yml
+k8s/
+.devcontainer/
+docs/
+examples/
+*.test
+coverage.*
+.env
+.env.example
