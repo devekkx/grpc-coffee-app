@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: coffee-config
+  namespace: coffee-app
+data:
+  grpc_port: "50051"
+  log_level: "info"
+  max_connections: "100"
