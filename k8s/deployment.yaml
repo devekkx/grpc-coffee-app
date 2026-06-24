@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: coffee-server
+  namespace: coffee-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: coffee-server
+  template:
+    metadata:
+      labels:
+        app: coffee-server
+    spec:
+      containers:
+        - name: coffee-server
+          image: coffee-server:latest
+          ports:
+            - containerPort: 50051
+              name: grpc
+          env:
+            - name: GRPC_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: coffee-config
+                  key: grpc_port
+          livenessProbe:
+            grpc:
+              port: 50051
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          readinessProbe:
+            grpc:
+              port: 50051
+            initialDelaySeconds: 3
+            periodSeconds: 5
