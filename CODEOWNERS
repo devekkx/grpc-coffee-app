@@ -1,0 +1,11 @@
+# Global ownership
+*                   @devekkx
+
+# Proto definitions
+*.proto             @devekkx
+
+# CI/CD workflows
+.github/workflows/  @devekkx
+
+# Kubernetes manifests
+k8s/                @devekkx
