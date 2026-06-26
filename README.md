@@ -32,3 +32,18 @@ docker compose up
 \`\`\`bash
 make run-client
 \`\`\`
+
+## Project Structure
+
+\`\`\`
+.
+├── coffee_app.proto          # gRPC service & message definitions
+├── cmd/
+│   ├── server/main.go        # Server entry point
+│   └── client/main.go        # Client example
+├── internal/
+│   ├── config/               # Environment-based configuration
+│   ├── server/               # gRPC handler implementations
+│   └── store/                # In-memory order store
+└── .github/workflows/        # CI/CD pipelines
+\`\`\`
