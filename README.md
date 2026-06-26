@@ -47,3 +47,11 @@ make run-client
 │   └── store/                # In-memory order store
 └── .github/workflows/        # CI/CD pipelines
 \`\`\`
+
+## License
+
+[MIT](LICENSE)
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Please read the [Code of Conduct](CODE_OF_CONDUCT.md) before opening issues or PRs.
