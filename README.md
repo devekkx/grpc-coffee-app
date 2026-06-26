@@ -9,3 +9,26 @@ A gRPC-based coffee ordering service built with Go and Protocol Buffers.
 | `GetMenu` | Server streaming | Stream menu items, optionally filtered by category |
 | `PlaceOrder` | Unary | Place an order and receive a receipt |
 | `GetOrderStatus` | Unary | Check the status of a placed order |
+
+## Getting Started
+
+### Prerequisites
+- Go 1.22+
+- `protoc` with `protoc-gen-go` and `protoc-gen-go-grpc`
+
+### Generate proto stubs
+\`\`\`bash
+make proto
+\`\`\`
+
+### Run the server
+\`\`\`bash
+make run-server
+# or with Docker:
+docker compose up
+\`\`\`
+
+### Run the client
+\`\`\`bash
+make run-client
+\`\`\`
