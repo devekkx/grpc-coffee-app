@@ -10,7 +10,7 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/setup-go@v6
         with:
           go-version: "1.22"
       - run: go build -ldflags="-X main.version=${{ github.ref_name }}" -o server-linux-amd64 ./cmd/server
